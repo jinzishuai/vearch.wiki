@@ -6,3 +6,5 @@ In the `cloud` folder
   * bin
   * lib
 * Finally `./build.sh` would generate the `vearch/vearch` image
+
+My own images are available at https://hub.docker.com/repository/docker/jinzishuai/vearch
