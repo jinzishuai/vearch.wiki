@@ -61,6 +61,8 @@ Run this under the plugin repo's bin folder
 {"_index":"testDb","_type":"testSpace","_id":"AW63W9I4JG6WicwQX_RC","status":200}(yolo5-zerobox) seki@xubuntu-20:~/src/python-algorithm-plugin/bin$ 
 ```
 
+We can then get it with `curl -XGET http://127.0.0.1:4101/testDb/testSpace/AW63W9I4JG6WicwQX_RC -s |jq`
+
 ### 4. Search Image
 
 ```
