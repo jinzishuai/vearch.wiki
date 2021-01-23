@@ -49,3 +49,14 @@ curl -XPUT -H "content-type: application/json" -d'
 
 * check db: `curl -X GET http://127.0.0.1:4101/db/testDb -s |jq `
 * check space: `curl -X GET http://127.0.0.1:4101/space/testDb/testSpace -s |jq `
+
+### 3. Insert Data
+
+Run this under the plugin repo's bin folder
+
+```
+(yolo5-zerobox) seki@xubuntu-20:~/src/python-algorithm-plugin/bin$ pwd
+/home/seki/src/python-algorithm-plugin/bin
+(yolo5-zerobox) seki@xubuntu-20:~/src/python-algorithm-plugin/bin$ curl -XPOST -H "content-type: application/json"  -d' { "url": "../images/COCO_val2014_000000123599.jpg", "feature1":{"feature":"../images/COCO_val2014_000000123599.jpg"}} ' http://127.0.0.1:4101/testDb/testSpace/AW63W9I4JG6WicwQX_RC
+{"_index":"testDb","_type":"testSpace","_id":"AW63W9I4JG6WicwQX_RC","status":200}(yolo5-zerobox) seki@xubuntu-20:~/src/python-algorithm-plugin/bin$ 
+```
