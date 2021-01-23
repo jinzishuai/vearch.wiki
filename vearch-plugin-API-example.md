@@ -44,3 +44,8 @@ curl -XPUT -H "content-type: application/json" -d'
 }
 ' http://127.0.0.1:4101/space/testDb/_create
 ```
+
+#### Check the DB and Space
+
+* check db: `curl -X GET http://127.0.0.1:4101/db/testDb -s |jq `
+* check space: `curl -X GET http://127.0.0.1:4101/space/testDb/testSpace -s |jq `
