@@ -116,3 +116,22 @@ Replace `127.0.0.1` with the vearch container IP found earlier:
 master_address = 'http://172.17.0.2:8817'
 router_address = 'http://172.17.0.2:9001'
 ```
+
+### Start the `main.py` service
+
+```bash
+(app-root) bash-4.2#  python main.py --model_name=image_retrieval
+Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
+Requirement already satisfied: torchvision in /opt/app-root/lib/python3.6/site-packages (0.8.2)
+Requirement already satisfied: torch in /opt/app-root/lib/python3.6/site-packages (1.7.1)
+Requirement already satisfied: numpy in /opt/app-root/lib/python3.6/site-packages (from torch) (1.19.5)
+Requirement already satisfied: typing-extensions in /opt/app-root/lib/python3.6/site-packages (from torch) (3.7.4.3)
+Requirement already satisfied: dataclasses in /opt/app-root/lib/python3.6/site-packages (from torch) (0.8)
+Requirement already satisfied: pillow>=4.1.1 in /opt/app-root/lib/python3.6/site-packages (from torchvision) (8.1.0)
+/opt/app-root/lib/python3.6/site-packages/torch/cuda/__init__.py:52: UserWarning: CUDA initialization: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.nvidia.com/Download/index.aspx (Triggered internally at  /pytorch/c10/cuda/CUDAFunctions.cpp:100.)
+  return torch._C._cuda_getDeviceCount() > 0
+Downloading: "https://download.pytorch.org/models/vgg16-397923af.pth" to /opt/app-root/src/.cache/torch/hub/checkpoints/vgg16-397923af.pth
+100.0%
+load model success
+
+```
