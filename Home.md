@@ -8,3 +8,7 @@ In the `cloud` folder
 * Finally `./build.sh` would generate the `vearch/vearch` image
 
 My own images are available at https://hub.docker.com/repository/docker/jinzishuai/vearch
+
+# Usage
+
+* [[Using containers vearch:3.2.6 and plugin:latest manually]]
