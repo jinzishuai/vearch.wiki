@@ -136,6 +136,14 @@ load model success
 
 ```
 
+# We can run the plugin directly on the hosting server/VM
+
+```
+(yolo5-zerobox) seki@xubuntu-20:~/src/vearch/plugin$ ./bin/run.sh image
+```
+It will install the dependent python libraries and download the weights. No need to update IPs.
+
+
 # Testing
 
 * Issue curl command
