@@ -9,6 +9,11 @@ In the `cloud` folder
 
 My own images are available at https://hub.docker.com/repository/docker/jinzishuai/vearch
 
+## Official Docker Image Repos
+
+* [vearch/vearch_env](https://hub.docker.com/r/vearch/vearch_env): Build container
+* [vearch/vearch](https://hub.docker.com/r/vearch/vearch): Main container
+
 # Usage
 
 * [[Using containers vearch:3.2.6 and plugin:latest manually]]
