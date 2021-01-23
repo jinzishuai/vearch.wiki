@@ -1,5 +1,6 @@
 ref doc: 
 * https://blog.csdn.net/u012052268/article/details/103264626
+  * note that this one is out dated (see https://github.com/vearch/vearch/issues/124#issuecomment-597460897)
 * https://github.com/vearch/vearch/blob/master/docs/Quickstart.md
 
 ### 1. Create Database
