@@ -103,7 +103,7 @@ config.go  config.toml  config.toml.example
 ## Start Plugin container  in bash
 
 ```
-(yolo5-zerobox) seki@xubuntu-20:~/src/vearch/config$ docker run --rm -it --entrypoint /bin/bash vearch/plugin:latest
+(yolo5-zerobox) seki@xubuntu-20:~/src/vearch/config$ docker run --rm -p 4101:4101 -it --entrypoint /bin/bash vearch/plugin:latest
 (app-root) bash-4.2# 
 ```
 
@@ -135,3 +135,21 @@ Downloading: "https://download.pytorch.org/models/vgg16-397923af.pth" to /opt/ap
 load model success
 
 ```
+
+# Testing
+
+* Issue curl command
+```
+(yolo5-zerobox) seki@xubuntu-20:~/src/Glow-PyTorch$ curl http://127.0.0.1:4101/list/db
+{"code":200,"msg":"success","data":[]} 
+```
+* Check plugin container output:
+```
+[I 210123 19:13:59 web:2243] 200 GET /list/db (172.17.0.1) 14.73ms
+```
+* Check vearch container output
+```
+[GIN] 2021/01/23 - 19:13:59 | 200 |     323.307µs |      172.17.0.3 | GET      /list/db
+```
+
+This means the traffic is forwarded successfully from the plugin to the vearch core container.
