@@ -1,10 +1,46 @@
-ref doc: https://blog.csdn.net/u012052268/article/details/103264626
+ref doc: 
+* https://blog.csdn.net/u012052268/article/details/103264626
+* https://github.com/vearch/vearch/blob/master/docs/Quickstart.md
 
-1. create database
+### 1. Create Database
 
 ```
 (yolo5-zerobox) seki@xubuntu-20:~$ curl -XPUT -H "content-type:application/json" -d '{"name": "testDb"}' http://127.0.0.1:4101/db/_create
 {"code":200,"msg":"success","data":{"id":1,"name":"testDb"}}(yolo5-zerobox) seki@xubuntu-20:~$ 
 (yolo5-zerobox) seki@xubuntu-20:~$ curl http://127.0.0.1:4101/list/db
 {"code":200,"msg":"success","data":[{"id":1,"name":"testDb"}]}(yolo5-zerobox) seki@xubuntu-20:~$ 
+```
+
+### 2. Create Space
+
+```json
+curl -XPUT -H "content-type: application/json" -d'
+{
+    "name": "testSpace",
+    "dynamic_schema": "strict",
+    "partition_num": 2,
+    "replica_num": 1,
+    "engine": {
+        "name": "gamma",
+        "index_size": 10000,
+        "retrieval_type": "IVFPQ",
+        "retrieval_param": {
+            "metric_type": "InnerProduct",
+            "ncentroids": -1,
+            "nsubvector": -1
+        }
+    },
+    "properties": {
+        "url": {
+            "type": "keyword",
+            "index": true
+        },
+        "feature1": {
+            "type": "vector",
+            "dimension": 512,
+            "format": "normalization"
+        }
+    }
+}
+' http://127.0.0.1:4101/space/testDb/_create
 ```
