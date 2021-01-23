@@ -88,3 +88,31 @@ config.go  config.toml  config.toml.example
 2021/01/23 18:23:06 server.go:174: INFO : server pid:1
 [GIN] 2021/01/23 - 18:23:06 | 200 |      18.373µs |       127.0.0.1 | POST     /register_router?clusterName=cbdb
 ```
+
+# Run the plugin container interactively
+
+## Find out the vearch container IP
+
+```
+(yolo5-zerobox) seki@xubuntu-20:~/src/Glow-PyTorch$ docker inspect 73b4526ecb52|grep IPAddress
+            "SecondaryIPAddresses": null,
+            "IPAddress": "172.17.0.2",
+                    "IPAddress": "172.17.0.2",
+```
+
+## Start Plugin container  in bash
+
+```
+(yolo5-zerobox) seki@xubuntu-20:~/src/vearch/config$ docker run --rm -it --entrypoint /bin/bash vearch/plugin:latest
+(app-root) bash-4.2# 
+```
+
+
+
+### Modify `config.py`
+
+Replace `127.0.0.1` with the vearch container IP found earlier:
+```python
+master_address = 'http://172.17.0.2:8817'
+router_address = 'http://172.17.0.2:9001'
+```
