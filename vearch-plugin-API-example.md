@@ -60,3 +60,10 @@ Run this under the plugin repo's bin folder
 (yolo5-zerobox) seki@xubuntu-20:~/src/python-algorithm-plugin/bin$ curl -XPOST -H "content-type: application/json"  -d' { "url": "../images/COCO_val2014_000000123599.jpg", "feature1":{"feature":"../images/COCO_val2014_000000123599.jpg"}} ' http://127.0.0.1:4101/testDb/testSpace/AW63W9I4JG6WicwQX_RC
 {"_index":"testDb","_type":"testSpace","_id":"AW63W9I4JG6WicwQX_RC","status":200}(yolo5-zerobox) seki@xubuntu-20:~/src/python-algorithm-plugin/bin$ 
 ```
+
+### 4. Search Image
+
+```
+(yolo5-zerobox) seki@xubuntu-20:~/src/python-algorithm-plugin/bin$  curl -H "content-type: application/json" -XPOST -d '{ "query": { "sum": [{"feature":"../images/COCO_val2014_000000123599.jpg", "field":"feature1"}]}}' http://127.0.0.1:4101/testDb/testSpace/_search
+{"took":1,"timed_out":false,"_shards":{"total":2,"failed":2},"hits":{"total":0,"max_score":-1}}
+```
