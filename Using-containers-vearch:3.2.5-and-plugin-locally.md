@@ -8,18 +8,18 @@ docker pull vearch/vearch:3.2.5
 ```
 * Run the container
 ```
-(yolo5-zerobox) seki@xubuntu-20:~/src/vearch/config$ pwd
+seki@xubuntu-20:~/src/vearch/config$ pwd
 /home/seki/src/vearch/config
-(yolo5-zerobox) seki@xubuntu-20:~/src/vearch/config$ ls
+seki@xubuntu-20:~/src/vearch/config$ ls
 config.go  config.toml  config.toml.example  images
-(yolo5-zerobox) seki@xubuntu-20:~/src/vearch/config$ docker run --rm -p 8817:8817 -p 9001:9001 -v $PWD/config.toml:/vearch/config.toml  vearch/vearch:3.2.5 all 
+seki@xubuntu-20:~/src/vearch/config$ docker run --rm -p 8817:8817 -p 9001:9001 -v $PWD/config.toml:/vearch/config.toml  vearch/vearch:3.2.5 all 
 ```
 
 ## 1.2 Start Python Plugin on the host server/VM
 
 Make sure the submodule is checked out
 ```
-(yolo5-zerobox) seki@xubuntu-20:~/src/vearch/plugin$ ./bin/run.sh image
+seki@xubuntu-20:~/src/vearch/plugin$ ./bin/run.sh image
 ```
 
 # 2. Follow the [QuickStart](https://github.com/vearch/vearch/blob/master/docs/Quickstart.md)
