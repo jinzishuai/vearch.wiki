@@ -37,7 +37,11 @@ seki@xubuntu-20:~$ curl -XPOST -H "content-type: application/json"  -d' { "url":
 {"_index":"test","_type":"test","_id":"AW63W9I4JG6WicwQX_RC","status":200}
 ```
 Note that the output is not exactly the same as in the documentation.
-* search
+* search: **found our image**. Note the use of `is_brute_search`.
 ```
 seki@xubuntu-20:~$ curl -H "content-type: application/json" -XPOST -d '{ "query": { "sum": [{"feature":"../images/COCO_val2014_000000123599.jpg", "field":"feature1"}]}, "is_brute_search":1}' http://127.0.0.1:4101/test/test/_search
+{"took":6,"timed_out":false,"_shards":{"total":2,"successful":2},"hits":{"total":1,"max_score":0.9999998807907104,"hits":[{"_index":"test","_type":"test","_id":"AW63W9I4JG6WicwQX_RC","_score":0.9999998807907104,"_extra":{"vector_result":[{"field":"feature1","source":"","score":1}]},"_source":{"url":"../images/COCO_val2014_000000123599.jpg"}}]}}
 ```
+
+## 2.1 We could insert and search images on the Internet too
+
