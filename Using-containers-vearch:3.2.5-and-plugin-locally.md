@@ -39,6 +39,5 @@ seki@xubuntu-20:~$ curl -XPOST -H "content-type: application/json"  -d' { "url":
 Note that the output is not exactly the same as in the documentation.
 * search
 ```
-seki@xubuntu-20:~$ curl -H "content-type: application/json" -XPOST -d '{ "query": { "sum": [{"feature":"../images/COCO_val2014_000000123599.jpg", "field":"feature1"}]}}' http://127.0.0.1:4101/test/test/_search
-{"took":0,"timed_out":false,"_shards":{"total":2,"failed":2},"hits":{"total":0,"max_score":-1}}
+seki@xubuntu-20:~$ curl -H "content-type: application/json" -XPOST -d '{ "query": { "sum": [{"feature":"../images/COCO_val2014_000000123599.jpg", "field":"feature1"}]}, "is_brute_search":1}' http://127.0.0.1:4101/test/test/_search
 ```
