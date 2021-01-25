@@ -17,5 +17,5 @@ My own images are available at https://hub.docker.com/repository/docker/jinzishu
 # Usage
 
 * [[Using containers vearch:3.2.6 and plugin:latest manually]]
-* [[Using containers vearch:3.2.5 and plugin locally]]
+* [[Using containers vearch:3.2.5 and plugin locally]]: it works
 * [[vearch-plugin API example]]
